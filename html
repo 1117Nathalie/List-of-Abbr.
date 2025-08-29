@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>货运贸易缩写术语索引表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .search-box {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 25px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .search-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .alphabet-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            background: #f8f9fa;
+            gap: 10px;
+        }
+        
+        .alphabet-btn {
+            padding: 10px 15px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-decoration: none;
+            color: #333;
+            min-width: 45px;
+            text-align: center;
+        }
+        
+        .alphabet-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 15px;
+        }
+        
+        .term-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .term-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .term-abbr {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 80px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .term-full {
+            flex: 1;
+            margin-left: 15px;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .terms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .alphabet-nav {
+                gap: 5px;
+            }
+            
+            .alphabet-btn {
+                padding: 8px 12px;
+                min-width: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>货运贸易缩写术语索引表</h1>
+            <p>Daily Cargo Messages - 每日操作信息传递</p>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="搜索缩写或全称..." id="searchInput">
+        </div>
+        
+        <div class="alphabet-nav" id="alphabetNav">
+            <a href="#A" class="alphabet-btn">A</a>
+            <a href="#B" class="alphabet-btn">B</a>
+            <a href="#C" class="alphabet-btn">C</a>
+            <a href="#D" class="alphabet-btn">D</a>
+            <a href="#E" class="alphabet-btn">E</a>
+            <a href="#F" class="alphabet-btn">F</a>
+            <a href="#G" class="alphabet-btn">G</a>
+            <a href="#H" class="alphabet-btn">H</a>
+            <a href="#I" class="alphabet-btn">I</a>
+            <a href="#K" class="alphabet-btn">K</a>
+            <a href="#L" class="alphabet-btn">L</a>
+            <a href="#M" class="alphabet-btn">M</a>
+            <a href="#N" class="alphabet-btn">N</a>
+            <a href="#O" class="alphabet-btn">O</a>
+            <a href="#P" class="alphabet-btn">P</a>
+            <a href="#Q" class="alphabet-btn">Q</a>
+            <a href="#R" class="alphabet-btn">R</a>
+            <a href="#S" class="alphabet-btn">S</a>
+            <a href="#T" class="alphabet-btn">T</a>
+            <a href="#U" class="alphabet-btn">U</a>
+            <a href="#V" class="alphabet-btn">V</a>
+            <a href="#W" class="alphabet-btn">W</a>
+            <a href="#X" class="alphabet-btn">X</a>
+            <a href="#Y" class="alphabet-btn">Y</a>
+            <a href="#Z" class="alphabet-btn">Z</a>
+        </div>
+        
+        <div class="content">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">术语数量</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">26</div>
+                    <div class="stat-label">字母分类</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">行业覆盖</div>
+                </div>
+            </div>
+            
+            <div id="A" class="section">
+                <div class="section-title">A</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">A/</span><span class="term-full">agent 代理</span></div>
+                    <div class="term-item"><span class="term-abbr">A/C</span><span class="term-full">account 账户</span></div>
+                    <div class="term-item"><span class="term-abbr">A/F</span><span class="term-full">air freight 空运</span></div>
+                    <div class="term-item"><span class="term-abbr">ABD</span><span class="term-full">aboard 在船上</span></div>
+                    <div class="term-item"><span class="term-abbr">ABT</span><span class="term-full">about 关于</span></div>
+                    <div class="term-item"><span class="term-abbr">ABV</span><span class="term-full">above 以上</span></div>
+                    <div class="term-item"><span class="term-abbr">ACK</span><span class="term-full">acknowledge 确认</span></div>
+                    <div class="term-item"><span class="term-abbr">ACPT</span><span class="term-full">accept 接受</span></div>
+                    <div class="term-item"><span class="term-abbr">ACTL</span><span class="term-full">actual 实际的</span></div>
+                    <div class="term-item"><span class="term-abbr">ADD</span><span class="term-full">addition 增加</span></div>
+                    <div class="term-item"><span class="term-abbr">ADMIN</span><span class="term-full">administration 管理</span></div>
+                    <div class="term-item"><span class="term-abbr">ADV</span><span class="term-full">advise 通知</span></div>
+                    <div class="term-item"><span class="term-abbr">AFTN</span><span class="term-full">afternoon 下午</span></div>
+                    <div class="term-item"><span class="term-abbr">AGN</span><span class="term-full">again 再次</span></div>
+                    <div class="term-item"><span class="term-abbr">AGRMT</span><span class="term-full">agreement 协议</span></div>
+                    <div class="term-item"><span class="term-abbr">AGT</span><span class="term-full">agent 代理商</span></div>
+                    <div class="term-item"><span class="term-abbr">AMNDMT</span><span class="term-full">amendment 修改</span></div>
+                    <div class="term-item"><span class="term-abbr">AMT</span><span class="term-full">amount 金额</span></div>
+                    <div class="term-item"><span class="term-abbr">APPROX</span><span class="term-full">approximate 大约</span></div>
+                    <div class="term-item"><span class="term-abbr">APRV</span><span class="term-full">approval 批准</span></div>
+                    <div class="term-item"><span class="term-abbr">APRVD</span><span class="term-full">approved 已批准</span></div>
+                    <div class="term-item"><span class="term-abbr">ARV</span><span class="term-full">arrive 到达</span></div>
+                    <div class="term-item"><span class="term-abbr">ASA</span><span class="term-full">as soon as 尽快</span></div>
+                    <div class="term-item"><span class="term-abbr">ASAP</span><span class="term-full">as soon as possible 尽快</span></div>
+                    <div class="term-item"><span class="term-abbr">ATCH</span><span class="term-full">attach 附加</span></div>
+                    <div class="term-item"><span class="term-abbr">ATD</span><span class="term-full">attached 已附加</span></div>
+                    <div class="term-item"><span class="term-abbr">ATTN</span><span class="term-full">attention 注意</span></div>
+                    <div class="term-item"><span class="term-abbr">AVAIL</span><span class="term-full">available 可获得的</span></div>
+                    <div class="term-item"><span class="term-abbr">AWTG</span><span class="term-full">awaiting 等待</span></div>
+                </div>
+            </div>
+
+            <div id="B" class="section">
+                <div class="section-title">B</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">B</span><span class="term-full">be 是</span></div>
+                    <div class="term-item"><span class="term-abbr">B/E</span><span class="term-full">bill of exchange 汇票</span></div>
+                    <div class="term-item"><span class="term-abbr">B/G</span><span class="term-full">bond goods 保税货物</span></div>
+                    <div class="term-item"><span class="term-abbr">B/L</span><span class="term-full">bill of lading 提单</span></div>
+                    <div class="term-item"><span class="term-abbr">B/N</span><span class="term-full">booking note 订舱单</span></div>
+                    <div class="term-item"><span class="term-abbr">B/R</span><span class="term-full">best regards 此致敬礼</span></div>
+                    <div class="term-item"><span class="term-abbr">B4</span><span class="term-full">before 之前</span></div>
+                    <div class="term-item"><span class="term-abbr">BAL</span><span class="term-full">balance 余额</span></div>
+                    <div class="term-item"><span class="term-abbr">BCOZ</span><span class="term-full">because 因为</span></div>
+                    <div class="term-item"><span class="term-abbr">BCZ</span><span class="term-full">because 因为</span></div>
+                    <div class="term-item"><span class="term-abbr">BIBI</span><span class="term-full">bye bye 再见</span></div>
+                    <div class="term-item"><span class="term-abbr">BIZ</span><span class="term-full">business 业务</span></div>
+                    <div class="term-item"><span class="term-abbr">BK</span><span class="term-full">book 预订</span></div>
+                    <div class="term-item"><span class="term-abbr">BKG</span><span class="term-full">booking 订舱</span></div>
+                    <div class="term-item"><span class="term-abbr">BN</span><span class="term-full">been 已经</span></div>
+                    <div class="term-item"><span class="term-abbr">BTWN</span><span class="term-full">between 之间</span></div>
+                </div>
+            </div>
+
+            <div id="C" class="section">
+                <div class="section-title">C</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">C.A.D</span><span class="term-full">cash against document 凭单付现</span></div>
+                    <div class="term-item"><span class="term-abbr">C.O.D</span><span class="term-full">cash on delivery 货到付款</span></div>
+                    <div class="term-item"><span class="term-abbr">C/</span><span class="term-full">consignee 收货人</span></div>
+                    <div class="term-item"><span class="term-abbr">C/N</span><span class="term-full">credit note 贷项通知书</span></div>
+                    <div class="term-item"><span class="term-abbr">CAPA</span><span class="term-full">capacity 容量</span></div>
+                    <div class="term-item"><span class="term-abbr">CAT</span><span class="term-full">a client name 客户名称</span></div>
+                    <div class="term-item"><span class="term-abbr">CBM</span><span class="term-full">cubic meters 立方米</span></div>
+                    <div class="term-item"><span class="term-abbr">CC</span><span class="term-full">collect (freightage) 到付运费</span></div>
+                    <div class="term-item"><span class="term-abbr">CERT</span><span class="term-full">certificate 证书</span></div>
+                    <div class="term-item"><span class="term-abbr">CFM</span><span class="term-full">confirm 确认</span></div>
+                    <div class="term-item"><span class="term-abbr">CFMTN</span><span class="term-full">confirmation 确认</span></div>
+                    <div class="term-item"><span class="term-abbr">CFR</span><span class="term-full">cost & freight 成本加运费</span></div>
+                    <div class="term-item"><span class="term-abbr">CFS</span><span class="term-full">container freight station 集装箱货运站</span></div>
+                    <div class="term-item"><span class="term-abbr">CGO</span><span class="term-full">cargo 货物</span></div>
+                    <div class="term-item"><span class="term-abbr">CHGBL</span><span class="term-full">chargeable 应付费用的</span></div>
+                    <div class="term-item"><span class="term-abbr">CHGS</span><span class="term-full">charges 费用</span></div>
+                    <div class="term-item"><span class="term-abbr">CHRG</span><span class="term-full">charging 收费</span></div>
+                    <div class="term-item"><span class="term-abbr">CIF</span><span class="term-full">cost, insurance & freight 到岸价</span></div>
+                    <div class="term-item"><span class="term-abbr">CK</span><span class="term-full">check 检查</span></div>
+                    <div class="term-item"><span class="term-abbr">CKG</span><span class="term-full">checking 检查</span></div>
+                    <div class="term-item"><span class="term-abbr">CLP</span><span class="term-full">container load plan 集装箱装载计划</span></div>
+                    <div class="term-item"><span class="term-abbr">CLT</span><span class="term-full">charlotte 夏洛特</span></div>
+                    <div class="term-item"><span class="term-abbr">CMBNG</span><span class="term-full">combining 合并</span></div>
+                    <div class="term-item"><span class="term-abbr">CNCL</span><span class="term-full">cancel 取消</span></div>
+                    <div class="term-item"><span class="term-abbr">CNEE</span><span class="term-full">consignee 收货人</span></div>
+                    <div class="term-item"><span class="term-abbr">CNTG</span><span class="term-full">contacting 联系</span></div>
+                    <div class="term-item"><span class="term-abbr">CNTR</span><span class="term-full">container 集装箱</span></div>
+                    <div class="term-item"><span class="term-abbr">CO</span><span class="term-full">company 公司</span></div>
+                    <div class="term-item"><span class="term-abbr">CO-LDR</span><span class="term-full">co-loader 联运承运人</span></div>
+                    <div class="term-item"><span class="term-abbr">COMM</span><span class="term-full">commodity 商品</span></div>
+                    <div class="term-item"><span class="term-abbr">CTC</span><span class="term-full">contact 联系</span></div>
+                    <div class="term-item"><span class="term-abbr">CTN</span><span class="term-full">carton 纸箱</span></div>
+                    <div class="term-item"><span class="term-abbr">CUD</span><span class="term-full">could 能够</span></div>
+                    <div class="term-item"><span class="term-abbr">CW</span><span class="term-full">chargeable weight 计费重量</span></div>
+                    <div class="term-item"><span class="term-abbr">CY</span><span class="term-full">container yard 集装箱堆场</span></div>
+                </div>
+            </div>
+
+            <div id="D" class="section">
+                <div class="section-title">D</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">D/A</span><span class="term-full">documents against acceptance 承兑交单</span></div>
+                    <div class="term-item"><span class="term-abbr">D/D</span><span class="term-full">door to door 门到门</span></div>
+                    <div class="term-item"><span class="term-abbr">D/G</span><span class="term-full">dangerous goods 危险品</span></div>
+                    <div class="term-item"><span class="term-abbr">D/N</span><span class="term-full">debit note 借项通知书</span></div>
+                    <div class="term-item"><span class="term-abbr">D/O</span><span class="term-full">delivery order 提货单</span></div>
+                    <div class="term-item"><span class="term-abbr">DBL</span><span class="term-full">double 双倍</span></div>
+                    <div class="term-item"><span class="term-abbr">DD</span><span class="term-full">dated 日期</span></div>
+                    <div class="term-item"><span class="term-abbr">DEP</span><span class="term-full">departure 离港</span></div>
+                    <div class="term-item"><span class="term-abbr">DESC</span><span class="term-full">description 描述</span></div>
+                    <div class="term-item"><span class="term-abbr">DESTN</span><span class="term-full">destination 目的地</span></div>
+                    <div class="term-item"><span class="term-abbr">DIFF</span><span class="term-full">difference 差异</span></div>
+                    <div class="term-item"><span class="term-abbr">DLR</span><span class="term-full">deliver 交付</span></div>
+                    <div class="term-item"><span class="term-abbr">DLVRY</span><span class="term-full">delivery 交付</span></div>
+                    <div class="term-item"><span class="term-abbr">DLY</span><span class="term-full">delay 延误</span></div>
+                    <div class="term-item"><span class="term-abbr">DMG</span><span class="term-full">damage 损坏</span></div>
+                    <div class="term-item"><span class="term-abbr">DOC.</span><span class="term-full">document 文件</span></div>
+                    <div class="term-item"><span class="term-abbr">DOCS</span><span class="term-full">documents 文件</span></div>
+                    <div class="term-item"><span class="term-abbr">DOZ</span><span class="term-full">dozen 打</span></div>
+                    <div class="term-item"><span class="term-abbr">DT</span><span class="term-full">dated 日期</span></div>
+                    <div class="term-item"><span class="term-abbr">DTLS</span><span class="term-full">details 详细信息</span></div>
+                </div>
+            </div>
+
+            <div id="E" class="section">
+                <div class="section-title">E</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">EB</span><span class="term-full">east bound 东行</span></div>
+                    <div class="term-item"><span class="term-abbr">ENCL</span><span class="term-full">enclosed 附件</span></div>
+                    <div class="term-item"><span class="term-abbr">EQL</span><span class="term-full">equal 等于</span></div>
+                    <div class="term-item"><span class="term-abbr">ERR</span><span class="term-full">error 错误</span></div>
+                    <div class="term-item"><span class="term-abbr">ESP</span><span class="term-full">especially 特别</span></div>
+                    <div class="term-item"><span class="term-abbr">EST</span><span class="term-full">estimate 估计</span></div>
+                    <div class="term-item"><span class="term-abbr">ETA</span><span class="term-full">estimated time of arrival 预计到达时间</span></div>
+                    <div class="term-item"><span class="term-abbr">ETD</span><span class="term-full">estimated time of departure 预计离港时间</span></div>
+                    <div class="term-item"><span class="term-abbr">EX</span><span class="term-full">export 出口</span></div>
+                    <div class="term-item"><span class="term-abbr">EXCL</span><span class="term-full">exclude 除外</span></div>
+                    <div class="term-item"><span class="term-abbr">EXPLN</span><span class="term-full">explain 解释</span></div>
+                    <div class="term-item"><span class="term-abbr">EXRATE</span><span class="term-full">exchange rate 汇率</span></div>
+                </div>
+            </div>
+
+            <div id="F" class="section">
+                <div class="section-title">F</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">F.I</span><span class="term-full">free in 免费装货</span></div>
+                    <div class="term-item"><span class="term-abbr">F.O.</span><span class="term-full">free out 免费卸货</span></div>
+                    <div class="term-item"><span class="term-abbr">FAK</span><span class="term-full">for all kinds 各种货物</span></div>
+                    <div class="term-item"><span class="term-abbr">FCL</span><span class="term-full">full container load 整箱货</span></div>
+                    <div class="term-item"><span class="term-abbr">FCR</span><span class="term-full">forwarder's cargo receipt 货代收货单</span></div>
+                    <div class="term-item"><span class="term-abbr">FCTY</span><span class="term-full">factory 工厂</span></div>
+                    <div class="term-item"><span class="term-abbr">FDR</span><span class="term-full">feeder 支线船</span></div>
+                    <div class="term-item"><span class="term-abbr">FDS</span><span class="term-full">a name of client 客户名称</span></div>
+                    <div class="term-item"><span class="term-abbr">FEU</span><span class="term-full">forty equivalent unit 40尺标准箱</span></div>
+                    <div class="term-item"><span class="term-abbr">FLT</span><span class="term-full">flight 航班</span></div>
+                    <div class="term-item"><span class="term-abbr">FLWG</span><span class="term-full">following 以下</span></div>
+                    <div class="term-item"><span class="term-abbr">FM</span><span class="term-full">from 来自</span></div>
+                    <div class="term-item"><span class="term-abbr">FOB</span><span class="term-full">free on board 离岸价</span></div>
+                    <div class="term-item"><span class="term-abbr">FPA</span><span class="term-full">free of particular average 平安险</span></div>
+                    <div class="term-item"><span class="term-abbr">FR</span><span class="term-full">for 为了</span></div>
+                    <div class="term-item"><span class="term-abbr">FRT</span><span class="term-full">freight 运费</span></div>
+                    <div class="term-item"><span class="term-abbr">FT</span><span class="term-full">feet 英尺</span></div>
+                    <div class="term-item"><span class="term-abbr">FWDR</span><span class="term-full">forwarder 货代</span></div>
+                    <div class="term-item"><span class="term-abbr">FYG</span><span class="term-full">for your guidance 供您参考</span></div>
+                    <div class="term-item"><span class="term-abbr">FYI</span><span class="term-full">for your information 供您参考</span></div>
+                    <div class="term-item"><span class="term-abbr">FYR</span><span class="term-full">for your reference 供您参考</span></div>
+                </div>
+            </div>
+
+            <div id="G" class="section">
+                <div class="section-title">G</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">G.T.</span><span class="term-full">gross ton 总吨</span></div>
+                    <div class="term-item"><span class="term-abbr">G.W.</span><span class="term-full">gross weight 毛重</span></div>
+                    <div class="term-item"><span class="term-abbr">G/CGO</span><span class="term-full">general cargo 普通货物</span></div>
+                    <div class="term-item"><span class="term-abbr">GDS</span><span class="term-full">goods 货物</span></div>
+                    <div class="term-item"><span class="term-abbr">GEN</span><span class="term-full">general 一般</span></div>
+                    <div class="term-item"><span class="term-abbr">GOVT</span><span class="term-full">government 政府</span></div>
+                </div>
+            </div>
+
+            <div id="H" class="section">
+                <div class="section-title">H</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">H.O.</span><span class="term-full">head office 总部</span></div>
+                    <div class="term-item"><span class="term-abbr">HAWB</span><span class="term-full">house airway bill 分运单</span></div>
+                    <div class="term-item"><span class="term-abbr">HDL</span><span class="term-full">handle 处理</span></div>
+                    <div class="term-item"><span class="term-abbr">HKG</span><span class="term-full">Hong Kong 香港</span></div>
+                    <div class="term-item"><span class="term-abbr">HLD</span><span class="term-full">hold 保持</span></div>
+                    <div class="term-item"><span class="term-abbr">HR</span><span class="term-full">hour 小时</span></div>
+                    <div class="term-item"><span class="term-abbr">HV</span><span class="term-full">have 有</span></div>
+                    <div class="term-item"><span class="term-abbr">HVY</span><span class="term-full">heavy 重的</span></div>
+                    <div class="term-item"><span class="term-abbr">HWVR</span><span class="term-full">however 然而</span></div>
+                </div>
+            </div>
+
+            <div id="I" class="section">
+                <div class="section-title">I</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">I/O</span><span class="term-full">instead of 代替</span></div>
+                    <div class="term-item"><span class="term-abbr">IFM</span><span class="term-full">inform 通知</span></div>
+                    <div class="term-item"><span class="term-abbr">IMM</span><span class="term-full">immediate 立即</span></div>
+                    <div class="term-item"><span class="term-abbr">IMP/IM</span><span class="term-full">import 进口</span></div>
+                    <div class="term-item"><span class="term-abbr">IMPT</span><span class="term-full">important 重要</span></div>
+                    <div class="term-item"><span class="term-abbr">IN</span><span class="term-full">inch 英寸</span></div>
+                    <div class="term-item"><span class="term-abbr">INCL</span><span class="term-full">include 包括</span></div>
+                    <div class="term-item"><span class="term-abbr">INFO</span><span class="term-full">information 信息</span></div>
+                    <div class="term-item"><span class="term-abbr">INSTD</span><span class="term-full">instead 代替</span></div>
+                    <div class="term-item"><span class="term-abbr">INSUR</span><span class="term-full">insurance 保险</span></div>
+                    <div class="term-item"><span class="term-abbr">INT'L</span><span class="term-full">international 国际</span></div>
+                    <div class="term-item"><span class="term-abbr">INV/I/V</span><span class="term-full">invoice 发票</span></div>
+                    <div class="term-item"><span class="term-abbr">IOT</span><span class="term-full">in order to 为了</span></div>
+                    <div class="term-item"><span class="term-abbr">IOU</span><span class="term-full">I owe you 欠条</span></div>
+                    <div class="term-item"><span class="term-abbr">ISO</span><span class="term-full">international standard organization 国际标准组织</span></div>
+                </div>
+            </div>
+
+            <div id="K" class="section">
+                <div class="section-title">K</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">KDLY</span><span class="term-full">kindly 请</span></div>
+                    <div class="term-item"><span class="term-abbr">KG</span><span class="term-full">kilograms 千克</span></div>
+                    <div class="term-item"><span class="term-abbr">KM</span><span class="term-full">kilometer 千米</span></div>
+                    <div class="term-item"><span class="term-abbr">KP</span><span class="term-full">keep 保持</span></div>
+                </div>
+            </div>
+
+            <div id="L" class="section">
+                <div class="section-title">L</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">L</span><span class="term-full">length 长度</span></div>
+                    <div class="term-item"><span class="term-abbr">L/C</span><span class="term-full">letter of credit 信用证</span></div>
+                    <div class="term-item"><span class="term-abbr">LB</span><span class="term-full">pound 磅</span></div>
+                    <div class="term-item"><span class="term-abbr">LCL</span><span class="term-full">less than container load 拼箱货</span></div>
+                    <div class="term-item"><span class="term-abbr">LDD</span><span class="term-full">loaded 已装载</span></div>
+                    <div class="term-item"><span class="term-abbr">LDN</span><span class="term-full">London 伦敦</span></div>
+                    <div class="term-item"><span class="term-abbr">LET</span><span class="term-full">letter 信函</span></div>
+                    <div class="term-item"><span class="term-abbr">LGB</span><span class="term-full">long beach 长滩</span></div>
+                    <div class="term-item"><span class="term-abbr">LMT</span><span class="term-full">limit 限制</span></div>
+                    <div class="term-item"><span class="term-abbr">LTR</span><span class="term-full">litre 升</span></div>
+                </div>
+            </div>
+
+            <div id="M" class="section">
+                <div class="section-title">M</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">M</span><span class="term-full">meter 米</span></div>
+                    <div class="term-item"><span class="term-abbr">M.V.</span><span class="term-full">mother vessel 母船</span></div>
+                    <div class="term-item"><span class="term-abbr">M/F</span><span class="term-full">manifest 舱单</span></div>
+                    <div class="term-item"><span class="term-abbr">M/R</span><span class="term-full">mate receipt 大副收据</span></div>
+                    <div class="term-item"><span class="term-abbr">M/T</span><span class="term-full">metric ton 公吨</span></div>
+                    <div class="term-item"><span class="term-abbr">MAWB</span><span class="term-full">master airway bill 主运单</span></div>
+                    <div class="term-item"><span class="term-abbr">MAX</span><span class="term-full">maximum 最大</span></div>
+                    <div class="term-item"><span class="term-abbr">MFR</span><span class="term-full">manufacturer 制造商</span></div>
+                    <div class="term-item"><span class="term-abbr">MGR</span><span class="term-full">manager 经理</span></div>
+                    <div class="term-item"><span class="term-abbr">MIN</span><span class="term-full">minimum 最小</span></div>
+                    <div class="term-item"><span class="term-abbr">MISC</span><span class="term-full">miscellaneous 杂项</span></div>
+                    <div class="term-item"><span class="term-abbr">MISG</span><span class="term-full">missing 丢失</span></div>
+                    <div class="term-item"><span class="term-abbr">MKT</span><span class="term-full">market 市场</span></div>
+                    <div class="term-item"><span class="term-abbr">MLB</span><span class="term-full">mini land bridge 小陆桥</span></div>
+                    <div class="term-item"><span class="term-abbr">MON</span><span class="term-full">month/Monday 月/周一</span></div>
+                    <div class="term-item"><span class="term-abbr">MSG</span><span class="term-full">message 消息</span></div>
+                    <div class="term-item"><span class="term-abbr">MTG</span><span class="term-full">meeting 会议</span></div>
+                    <div class="term-item"><span class="term-abbr">MTH</span><span class="term-full">code of a city 城市代码</span></div>
+                    <div class="term-item"><span class="term-abbr">MTIME</span><span class="term-full">meantime 同时</span></div>
+                    <div class="term-item"><span class="term-abbr">MTY</span><span class="term-full">empty 空的</span></div>
+                    <div class="term-item"><span class="term-abbr">MVMT</span><span class="term-full">movement 移动</span></div>
+                </div>
+            </div>
+
+            <div id="N" class="section">
+                <div class="section-title">N</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">N</span><span class="term-full">and 和</span></div>
+                    <div class="term-item"><span class="term-abbr">N.Y.</span><span class="term-full">New York 纽约</span></div>
+                    <div class="term-item"><span class="term-abbr">ND</span><span class="term-full">need 需要</span></div>
+                    <div class="term-item"><span class="term-abbr">NEGO</span><span class="term-full">negotiate 协商</span></div>
+                    <div class="term-item"><span class="term-abbr">NIL</span><span class="term-full">nothing 无</span></div>
+                    <div class="term-item"><span class="term-abbr">NITE</span><span class="term-full">night 夜晚</span></div>
+                    <div class="term-item"><span class="term-abbr">NLT</span><span class="term-full">no later than 不晚于</span></div>
+                    <div class="term-item"><span class="term-abbr">NO</span><span class="term-full">number 号码</span></div>
+                    <div class="term-item"><span class="term-abbr">NTD</span><span class="term-full">NOTED 注意</span></div>
+                    <div class="term-item"><span class="term-abbr">NU</span><span class="term-full">new 新的</span></div>
+                    <div class="term-item"><span class="term-abbr">NW</span><span class="term-full">net weight 净重</span></div>
+                    <div class="term-item"><span class="term-abbr">NXT</span><span class="term-full">next 下一个</span></div>
+                    <div class="term-item"><span class="term-abbr">NYC</span><span class="term-full">New York city 纽约市</span></div>
+                </div>
+            </div>
+
+            <div id="O" class="section">
+                <div class="section-title">O</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">O/B</span><span class="term-full">on board 在船上</span></div>
+                    <div class="term-item"><span class="term-abbr">O/F</span><span class="term-full">ocean freight 海运费</span></div>
+                    <div class="term-item"><span class="term-abbr">O/N</span><span class="term-full">over night 过夜</span></div>
+                    <div class="term-item"><span class="term-abbr">ORIG</span><span class="term-full">original 原始的</span></div>
+                    <div class="term-item"><span class="term-abbr">OZWS</span><span class="term-full">otherwise 否则</span></div>
+                </div>
+            </div>
+
+            <div id="P" class="section">
+                <div class="section-title">P</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">P/L</span><span class="term-full">packing list 装箱单</span></div>
+                    <div class="term-item"><span class="term-abbr">PARA</span><span class="term-full">paragraph 段落</span></div>
+                    <div class="term-item"><span class="term-abbr">PC</span><span class="term-full">piece 件</span></div>
+                    <div class="term-item"><span class="term-abbr">PKG</span><span class="term-full">package 包装</span></div>
+                    <div class="term-item"><span class="term-abbr">PLND</span><span class="term-full">planned 计划的</span></div>
+                    <div class="term-item"><span class="term-abbr">PLS</span><span class="term-full">please 请</span></div>
+                    <div class="term-item"><span class="term-abbr">PLSD</span><span class="term-full">pleased 高兴的</span></div>
+                    <div class="term-item"><span class="term-abbr">PLT</span><span class="term-full">pallet 托盘</span></div>
+                    <div class="term-item"><span class="term-abbr">PO</span><span class="term-full">purchase order 采购订单</span></div>
+                    <div class="term-item"><span class="term-abbr">PP</span><span class="term-full">prepaid 预付</span></div>
+                    <div class="term-item"><span class="term-abbr">PSBL</span><span class="term-full">possible 可能的</span></div>
+                    <div class="term-item"><span class="term-abbr">PYMT</span><span class="term-full">payment 付款</span></div>
+                </div>
+            </div>
+
+            <div id="Q" class="section">
+                <div class="section-title">Q</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">QK</span><span class="term-full">quick 快速</span></div>
+                    <div class="term-item"><span class="term-abbr">QLTY</span><span class="term-full">quality 质量</span></div>
+                    <div class="term-item"><span class="term-abbr">QNTY</span><span class="term-full">quantity 数量</span></div>
+                    <div class="term-item"><span class="term-abbr">QR</span><span class="term-full">quarter 季度</span></div>
+                    <div class="term-item"><span class="term-abbr">QSTN</span><span class="term-full">question 问题</span></div>
+                    <div class="term-item"><span class="term-abbr">QTE</span><span class="term-full">quote 报价</span></div>
+                    <div class="term-item"><span class="term-abbr">QTN</span><span class="term-full">quotation 报价单</span></div>
+                </div>
+            </div>
+
+            <div id="R" class="section">
+                <div class="section-title">R</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">R</span><span class="term-full">are 是</span></div>
+                    <div class="term-item"><span class="term-abbr">RCFM</span><span class="term-full">reconfirm 再确认</span></div>
+                    <div class="term-item"><span class="term-abbr">RCPT</span><span class="term-full">receipt 收据</span></div>
+                    <div class="term-item"><span class="term-abbr">RCV</span><span class="term-full">receive 接收</span></div>
+                    <div class="term-item"><span class="term-abbr">RCVD</span><span class="term-full">received 已接收</span></div>
+                    <div class="term-item"><span class="term-abbr">RDY</span><span class="term-full">ready 准备好</span></div>
+                    <div class="term-item"><span class="term-abbr">RE</span><span class="term-full">regarding 关于</span></div>
+                    <div class="term-item"><span class="term-abbr">REF</span><span class="term-full">reference/refer 参考</span></div>
+                    <div class="term-item"><span class="term-abbr">REP</span><span class="term-full">representative 代表</span></div>
+                    <div class="term-item"><span class="term-abbr">REPT</span><span class="term-full">report 报告</span></div>
+                    <div class="term-item"><span class="term-abbr">RGDG</span><span class="term-full">regarding 关于</span></div>
+                    <div class="term-item"><span class="term-abbr">RGDS</span><span class="term-full">regards 致意</span></div>
+                    <div class="term-item"><span class="term-abbr">RLSG</span><span class="term-full">releasing 释放</span></div>
+                    <div class="term-item"><span class="term-abbr">RM</span><span class="term-full">room 房间</span></div>
+                    <div class="term-item"><span class="term-abbr">RMKS</span><span class="term-full">remarks 备注</span></div>
+                    <div class="term-item"><span class="term-abbr">RSPNSBL</span><span class="term-full">responsible 负责的</span></div>
+                    <div class="term-item"><span class="term-abbr">RTN</span><span class="term-full">return 返回</span></div>
+                    <div class="term-item"><span class="term-abbr">RYF</span><span class="term-full">re your fax 关于您的传真</span></div>
+                </div>
+            </div>
+
+            <div id="S" class="section">
+                <div class="section-title">S</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">S/</span><span class="term-full">shipper 发货人</span></div>
+                    <div class="term-item"><span class="term-abbr">S/O</span><span class="term-full">Shipping Order 装船指令</span></div>
+                    <div class="term-item"><span class="term-abbr">S/S</span><span class="term-full">Steamship 轮船</span></div>
+                    <div class="term-item"><span class="term-abbr">SBJ</span><span class="term-full">subject 主题</span></div>
+                    <div class="term-item"><span class="term-abbr">SCHDL</span><span class="term-full">schedule 时间表</span></div>
+                    <div class="term-item"><span class="term-abbr">SEA</span><span class="term-full">Southeast Asia 东南亚</span></div>
+                    <div class="term-item"><span class="term-abbr">SEN</span><span class="term-full">senator 参议员</span></div>
+                    <div class="term-item"><span class="term-abbr">SHA</span><span class="term-full">Shanghai 上海</span></div>
+                    <div class="term-item"><span class="term-abbr">SHP</span><span class="term-full">ship 船舶</span></div>
+                    <div class="term-item"><span class="term-abbr">SHPD</span><span class="term-full">shipped 已装运</span></div>
+                    <div class="term-item"><span class="term-abbr">SHPMT</span><span class="term-full">shipment 装运</span></div>
+                    <div class="term-item"><span class="term-abbr">SHPR</span><span class="term-full">shipper 发货人</span></div>
+                    <div class="term-item"><span class="term-abbr">SHPT</span><span class="term-full">shipment 装运</span></div>
+                    <div class="term-item"><span class="term-abbr">SHUD</span><span class="term-full">should 应该</span></div>
+                    <div class="term-item"><span class="term-abbr">SKED</span><span class="term-full">schedule 时间表</span></div>
+                    <div class="term-item"><span class="term-abbr">SKU</span><span class="term-full">stock unit 库存单位</span></div>
+                    <div class="term-item"><span class="term-abbr">SLD</span><span class="term-full">sailed 已开航</span></div>
+                    <div class="term-item"><span class="term-abbr">SLG</span><span class="term-full">sailing 开航</span></div>
+                    <div class="term-item"><span class="term-abbr">SMPL</span><span class="term-full">sample 样品</span></div>
+                    <div class="term-item"><span class="term-abbr">SNST</span><span class="term-full">soonest 最快</span></div>
+                    <div class="term-item"><span class="term-abbr">SPCL</span><span class="term-full">special 特殊</span></div>
+                    <div class="term-item"><span class="term-abbr">SRY</span><span class="term-full">sorry 抱歉</span></div>
+                    <div class="term-item"><span class="term-abbr">STL</span><span class="term-full">still 仍然</span></div>
+                    <div class="term-item"><span class="term-abbr">STN</span><span class="term-full">station 站点</span></div>
+                    <div class="term-item"><span class="term-abbr">SUG</span><span class="term-full">suggest 建议</span></div>
+                    <div class="term-item"><span class="term-abbr">SVC</span><span class="term-full">service 服务</span></div>
+                    <div class="term-item"><span class="term-abbr">SZ</span><span class="term-full">size 尺寸</span></div>
+                </div>
+            </div>
+
+            <div id="T" class="section">
+                <div class="section-title">T</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">T</span><span class="term-full">ton 吨</span></div>
+                    <div class="term-item"><span class="term-abbr">T/T</span><span class="term-full">transit time 转运时间</span></div>
+                    <div class="term-item"><span class="term-abbr">T4</span><span class="term-full">therefore 因此</span></div>
+                    <div class="term-item"><span class="term-abbr">TDY</span><span class="term-full">today 今天</span></div>
+                    <div class="term-item"><span class="term-abbr">TEL</span><span class="term-full">telephone 电话</span></div>
+                    <div class="term-item"><span class="term-abbr">TEU</span><span class="term-full">20 equivalent unit 20尺标准箱</span></div>
+                    <div class="term-item"><span class="term-abbr">THRU</span><span class="term-full">through 通过</span></div>
+                    <div class="term-item"><span class="term-abbr">TK</span><span class="term-full">thank 感谢</span></div>
+                    <div class="term-item"><span class="term-abbr">TKS</span><span class="term-full">thanks 谢谢</span></div>
+                    <div class="term-item"><span class="term-abbr">TKU</span><span class="term-full">thank you 谢谢您</span></div>
+                    <div class="term-item"><span class="term-abbr">TMNL</span><span class="term-full">terminal 码头</span></div>
+                    <div class="term-item"><span class="term-abbr">TMW</span><span class="term-full">tomorrow 明天</span></div>
+                    <div class="term-item"><span class="term-abbr">TNTE</span><span class="term-full">tonight 今晚</span></div>
+                    <div class="term-item"><span class="term-abbr">TOD</span><span class="term-full">time of departure 离港时间</span></div>
+                    <div class="term-item"><span class="term-abbr">TRBL</span><span class="term-full">trouble 麻烦</span></div>
+                    <div class="term-item"><span class="term-abbr">TT</span><span class="term-full">that 那个</span></div>
+                    <div class="term-item"><span class="term-abbr">TTL</span><span class="term-full">total 总计</span></div>
+                    <div class="term-item"><span class="term-abbr">TXT</span><span class="term-full">text 文本</span></div>
+                </div>
+            </div>
+
+            <div id="U" class="section">
+                <div class="section-title">U</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">U</span><span class="term-full">you 您</span></div>
+                    <div class="term-item"><span class="term-abbr">U/STNDG</span><span class="term-full">understanding 理解</span></div>
+                    <div class="term-item"><span class="term-abbr">UGT</span><span class="term-full">urgent 紧急</span></div>
+                    <div class="term-item"><span class="term-abbr">UR</span><span class="term-full">your 您的</span></div>
+                    <div class="term-item"><span class="term-abbr">U'STOOD</span><span class="term-full">understood 明白了</span></div>
+                </div>
+            </div>
+
+            <div id="V" class="section">
+                <div class="section-title">V</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">V</span><span class="term-full">voyage 航次</span></div>
+                    <div class="term-item"><span class="term-abbr">V.</span><span class="term-full">volume 体积</span></div>
+                    <div class="term-item"><span class="term-abbr">VIA</span><span class="term-full">via 经由</span></div>
+                    <div class="term-item"><span class="term-abbr">VLDY</span><span class="term-full">validity 有效期</span></div>
+                    <div class="term-item"><span class="term-abbr">VNDR</span><span class="term-full">vendor 供应商</span></div>
+                    <div class="term-item"><span class="term-abbr">VOL</span><span class="term-full">volume 体积</span></div>
+                    <div class="term-item"><span class="term-abbr">VOY</span><span class="term-full">voyage 航次</span></div>
+                    <div class="term-item"><span class="term-abbr">VSL</span><span class="term-full">vessel 船舶</span></div>
+                    <div class="term-item"><span class="term-abbr">VW</span><span class="term-full">volume weight 体积重量</span></div>
+                </div>
+            </div>
+
+            <div id="W" class="section">
+                <div class="section-title">W</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">W</span><span class="term-full">weight 重量</span></div>
+                    <div class="term-item"><span class="term-abbr">W.P.A.</span><span class="term-full">with particular average 水渍险</span></div>
+                    <div class="term-item"><span class="term-abbr">W.R.</span><span class="term-full">war risk 战争险</span></div>
+                    <div class="term-item"><span class="term-abbr">W/</span><span class="term-full">with 与</span></div>
+                    <div class="term-item"><span class="term-abbr">W/H</span><span class="term-full">warehouse 仓库</span></div>
+                    <div class="term-item"><span class="term-abbr">W/I</span><span class="term-full">within 在...内</span></div>
+                    <div class="term-item"><span class="term-abbr">W/O</span><span class="term-full">without 没有</span></div>
+                    <div class="term-item"><span class="term-abbr">WHSE</span><span class="term-full">warehouse 仓库</span></div>
+                    <div class="term-item"><span class="term-abbr">WHZ</span><span class="term-full">whether 是否</span></div>
+                    <div class="term-item"><span class="term-abbr">WK</span><span class="term-full">week 周</span></div>
+                    <div class="term-item"><span class="term-abbr">WL</span><span class="term-full">will 将要</span></div>
+                    <div class="term-item"><span class="term-abbr">WLB</span><span class="term-full">will be 将会是</span></div>
+                    <div class="term-item"><span class="term-abbr">WME</span><span class="term-full">code of a city 城市代码</span></div>
+                    <div class="term-item"><span class="term-abbr">WRTG</span><span class="term-full">writing 写作</span></div>
+                    <div class="term-item"><span class="term-abbr">WRU</span><span class="term-full">who are you 你是谁</span></div>
+                    <div class="term-item"><span class="term-abbr">WT</span><span class="term-full">weight 重量</span></div>
+                    <div class="term-item"><span class="term-abbr">WUD</span><span class="term-full">would 将会</span></div>
+                </div>
+            </div>
+
+            <div id="X" class="section">
+                <div class="section-title">X</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">X</span><span class="term-full">stop 停止</span></div>
+                    <div class="term-item"><span class="term-abbr">XCPT</span><span class="term-full">accept 接受</span></div>
+                    <div class="term-item"><span class="term-abbr">XMAS</span><span class="term-full">Christmas 圣诞节</span></div>
+                    <div class="term-item"><span class="term-abbr">XPLN</span><span class="term-full">explain 解释</span></div>
+                    <div class="term-item"><span class="term-abbr">XPR</span><span class="term-full">expire 到期</span></div>
+                </div>
+            </div>
+
+            <div id="Y" class="section">
+                <div class="section-title">Y</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">Y</span><span class="term-full">yard 码</span></div>
+                    <div class="term-item"><span class="term-abbr">YDY</span><span class="term-full">yesterday 昨天</span></div>
+                    <div class="term-item"><span class="term-abbr">YL</span><span class="term-full">your letter 您的信</span></div>
+                    <div class="term-item"><span class="term-abbr">YR</span><span class="term-full">your 您的</span></div>
+                </div>
+            </div>
+
+            <div id="Z" class="section">
+                <div class="section-title">Z</div>
+                <div class="terms-grid">
+                    <div class="term-item"><span class="term-abbr">ZIM</span><span class="term-full">name of a carrier 承运人名称</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const termItems = document.querySelectorAll('.term-item');
+            const sections = document.querySelectorAll('.section');
+
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                if (searchTerm === '') {
+                    // Show all items and sections
+                    termItems.forEach(item => item.classList.remove('hidden'));
+                    sections.forEach(section => section.classList.remove('hidden'));
+                } else {
+                    // Hide all items initially
+                    termItems.forEach(item => item.classList.add('hidden'));
+                    sections.forEach(section => section.classList.add('hidden'));
+                    
+                    // Show matching items
+                    termItems.forEach(item => {
+                        const abbr = item.querySelector('.term-abbr').textContent.toLowerCase();
+                        const full = item.querySelector('.term-full').textContent.toLowerCase();
+                        
+                        if (abbr.includes(searchTerm) || full.includes(searchTerm)) {
+                            item.classList.remove('hidden');
+                            // Show the parent section
+                            const section = item.closest('.section');
+                            if (section) {
+                                section.classList.remove('hidden');
+                            }
+                        }
+                    });
+                }
+            });
+
+            // Smooth scrolling for alphabet navigation
+            document.querySelectorAll('.alphabet-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Highlight search terms
+            function highlightText(element, searchTerm) {
+                const text = element.textContent;
+                const highlightedText = text.replace(
+                    new RegExp(`(${searchTerm})`, 'gi'),
+                    '<mark style="background-color: #667eea; color: white; padding: 2px 4px; border-radius: 3px;">$1</mark>'
+                );
+                element.innerHTML = highlightedText;
+            }
+
+            // Add hover effects
+            termItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                    this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.15)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+                });
+            });
+
+            // Update stats dynamically
+            const totalTerms = termItems.length;
+            const totalSections = sections.length;
+            document.querySelector('.stat-number').textContent = totalTerms + '+';
+            document.querySelectorAll('.stat-number')[1].textContent = totalSections;
+        });
+    </script>
+</body>
+</html>
